@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- LIST: agrega columnas a la lista de asistencias -->
+  <record id="view_hr_attendance_list_geo" model="ir.ui.view">
+    <field name="name">hr.attendance.list.geo</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list" position="inside">
+        <field name="project_id"/>
+        <field name="check_lat"/>
+        <field name="check_lon"/>
+        <field name="check_accuracy_m"/>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- FORM: muestra campos GPS en el formulario de asistencia -->
+  <record id="view_hr_attendance_form_geo" model="ir.ui.view">
+    <field name="name">hr.attendance.form.geo</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/group" position="after">
+        <group string="Geolocation">
+          <field name="project_id"/>
+          <field name="check_lat" readonly="1"/>
+          <field name="check_lon" readonly="1"/>
+          <field name="check_accuracy_m" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

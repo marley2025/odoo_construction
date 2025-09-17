@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Inserta un bloque “Geofence” en el formulario de proyecto -->
+  <record id="view_project_form_geo" model="ir.ui.view">
+    <field name="name">project.project.form.geofence</field>
+    <field name="model">project.project</field>
+    <!-- En Odoo 18 suele existir esta vista base; si tu base difiere, cambia inherit_id -->
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="Site / Geofence">
+          <group>
+            <group string="Coordinates">
+              <field name="latitude"/>
+              <field name="longitude"/>
+            </group>
+            <group string="Radius">
+              <field name="geo_radius_m"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

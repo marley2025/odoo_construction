@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18
+    depends_on:
+      - db
+    ports:
+      - "9090:8069"
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./addons:/mnt/extra-addons       # tus módulos custom
+      - ./enterprise:/mnt/enterprise-addons  # Enterprise si lo tienes
+      - ./odoo.conf:/etc/odoo/odoo.conf
+      - odoo-data:/var/lib/odoo         # datos persistentes (DB + filestore)
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf", "--dev=reload"]
+
+volumes:
+  db-data:
+  odoo-data:
+
